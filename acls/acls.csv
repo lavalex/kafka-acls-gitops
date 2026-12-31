@@ -2,3 +2,5 @@ user,type,name,pattern,ops
 # user1 reads the topic orders
 user1,topic,orders,literal,read|describe
 user1,group,user1-,prefixed,read
+user7,topic,orders,literal,read|describe
+user7,group,user7-,prefixed,read

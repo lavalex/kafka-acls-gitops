@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kafka-acls
+  namespace: openshift-gitops
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/lavalex/kafka-acls-gitops.git
+    targetRevision: main
+    path: acls
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: confluent
+  syncPolicy:
+    automated: {}

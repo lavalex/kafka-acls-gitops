@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kafka-acls
+  namespace: confluent
+data:
+  acls.csv: |
+    user,type,name,pattern,ops
+    # user1 reads the topic orders
+    user1,topic,orders,literal,read|describe
+    user1,group,user1-,prefixed,read

@@ -1,0 +1,46 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kafka-acls
+  namespace: confluent
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: acls
+          image: bastion.ocp.tangram-soft.com:8443/confluent/acl-helper:8.4.1-1
+          imagePullPolicy: Always
+          command: ["manage-acls", "sync", "/acls/acls.csv"]
+          env:
+            - name: BOOTSTRAP
+              value: kafka.confluent.svc.cluster.local:9071
+            - name: PROTECTED_USERS          # sync never touches the ACLs of these users
+              value: "sr,connect,c3,flink"
+            - name: MAX_DELETE               # sync stops if it would delete more ACLs than this
+              value: "10"
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: acls
+              mountPath: /acls
+            - name: acl-admin
+              mountPath: /mnt/acl-admin
+              readOnly: true
+      volumes:
+        - name: acls
+          configMap:
+            name: kafka-acls
+        - name: acl-admin
+          secret:
+            secretName: kafka-client-acl-admin

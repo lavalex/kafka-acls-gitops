@@ -11,3 +11,5 @@ data:
     user1,group,user1-,prefixed,read
     user4,topic,orders,literal,read|describe
     user4,group,user4-,prefixed,read
+    user5,topic,orders,literal,read|describe
+    user5,group,user5-,prefixed,read

@@ -9,3 +9,5 @@ data:
     # user1 reads the topic orders
     user1,topic,orders,literal,read|describe
     user1,group,user1-,prefixed,read
+    user2,topic,orders,literal,read|describe
+    user2,group,user2-,prefixed,read

@@ -4,7 +4,8 @@ Test repo: manage Kafka ACLs with ArgoCD.
 
 | File | What it is |
 |------|------------|
-| [`acls/acls.csv`](./acls/acls.csv) | The list of ACLs. This is the only file you edit |
+| [`acls/acls.csv`](./acls/acls.csv) | The list of ACLs. This is the file you edit |
+| [`acls/values.yaml`](./acls/values.yaml) | The settings of the Job: image, Kafka address, protected users, delete limit |
 | [`acls/templates/acl-configmap.yaml`](./acls/templates/acl-configmap.yaml) | Builds the ConfigMap from `acls.csv` |
 | [`acls/templates/acl-job.yaml`](./acls/templates/acl-job.yaml) | The Job that makes Kafka match the list. ArgoCD runs it on every sync |
 | [`acls/Chart.yaml`](./acls/Chart.yaml) | Tells ArgoCD that `acls/` is a Helm chart. You don't need Helm yourself |
@@ -19,6 +20,18 @@ This repo is public. Don't put passwords in it.
 ```bash
 oc apply -f argocd-app.yaml
 oc get application kafka-acls -n openshift-gitops
+```
+
+## Settings
+
+Change them in `acls/values.yaml` and push. For another cluster, add a file with only the differences, for example `acls/values-prod.yaml`, and list it in that cluster's `argocd-app.yaml`:
+
+```yaml
+    path: acls
+    helm:
+      valueFiles:
+        - values.yaml
+        - values-prod.yaml
 ```
 
 ## Change the ACLs

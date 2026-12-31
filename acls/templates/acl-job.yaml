@@ -14,16 +14,16 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: acls
-          image: bastion.ocp.tangram-soft.com:8443/confluent/acl-helper:8.4.1-1
+          image: {{ .Values.image | quote }}
           imagePullPolicy: Always
           command: ["manage-acls", "sync", "/acls/acls.csv"]
           env:
             - name: BOOTSTRAP
-              value: kafka.confluent.svc.cluster.local:9071
+              value: {{ .Values.bootstrap | quote }}
             - name: PROTECTED_USERS          # sync never touches the ACLs of these users
-              value: "sr,connect,c3,flink"
+              value: {{ .Values.protectedUsers | quote }}
             - name: MAX_DELETE               # sync stops if it would delete more ACLs than this
-              value: "10"
+              value: {{ .Values.maxDelete | int | quote }}
           securityContext:
             allowPrivilegeEscalation: false
             runAsNonRoot: true

@@ -1,0 +1,13 @@
+# Settings for the templates. Override them for another cluster with an extra values file (see README.md).
+
+# The ACL helper image that runs the sync
+image: bastion.ocp.tangram-soft.com:8443/confluent/acl-helper:8.4.1-1
+
+# Internal Kafka listener, where acl-admin logs in
+bootstrap: kafka.confluent.svc.cluster.local:9071
+
+# sync never touches the ACLs of these users (comma separated)
+protectedUsers: "sr,connect,c3,flink"
+
+# sync stops, and changes nothing, if it would delete more ACLs than this
+maxDelete: 10

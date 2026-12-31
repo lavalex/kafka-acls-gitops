@@ -1,0 +1,4 @@
+# Makes ArgoCD treat this folder as a Helm chart, so that templates/acl-configmap.yaml can include acls.csv.
+apiVersion: v2
+name: kafka-acls
+version: 1.0.0

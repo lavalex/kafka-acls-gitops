@@ -1,0 +1,9 @@
+# Built from acls.csv. Don't edit the list here.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kafka-acls
+  namespace: confluent
+data:
+  acls.csv: |
+{{ .Files.Get "acls.csv" | replace "\r" "" | indent 4 }}
